@@ -61,9 +61,8 @@ public class BlogService {
 
         // Category search
         if(!string.IsNullOrWhiteSpace(category)) {
-
             if(exactCategoryMatch) {
-                // Exact match: "Tech" matches only "Tech"
+                // Exact match "Tech" matches only "Tech"
                 query = query.Where(p => p.Categories.Any(c => c.Name == category));
             } else {
                 query = query.Where(p => p.Categories.Any(c => c.Name.Contains(category)));
@@ -111,7 +110,7 @@ public class BlogService {
             throw new KeyNotFoundException("Post not found");
 
         if(post.UserId == userId)
-            throw new InvalidOperationException("Cannot comment on your own post.");
+            throw new InvalidOperationException("Cannot comment on your own post");
 
         var comment = new Comment {
             BlogPostId = postId,

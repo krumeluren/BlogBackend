@@ -81,6 +81,8 @@ public class UserService {
         return HashPassword(password) == hash;
     }
 
+
+    //https://learn.microsoft.com/en-us/dotnet/api/system.identitymodel.tokens.jwt.jwtsecuritytokenhandler?view=msal-web-dotnet-latest
     private AuthResponseDto GenerateAuthResponse (User user) {
         var tokenHandler = new JwtSecurityTokenHandler();
         var key = Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!);
